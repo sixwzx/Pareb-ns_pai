@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homenagem ao Douglas | Mestre e Amigo</title>
+    
+    <!-- Tailwind CSS para Design Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- AOS Animações -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #0077b6;
+            --soft-blue: #caf0f8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            cursor: none; /* Cursor personalizado */
+            overflow-x: hidden;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Cursor Personalizado */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+
+        /* Efeito de Parallax e Background */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Ondas Animadas */
+        .waves {
+            position: relative;
+            width: 100%;
+            height: 15vh;
+            margin-bottom: -7px;
+            min-height: 100px;
+            max-height: 150px;
+        }
+
+        .parallax-waves > use {
+            animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        .parallax-waves > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+        .parallax-waves > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+        .parallax-waves > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+        .parallax-waves > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+        @keyframes move-forever {
+            0% { transform: translate3d(-90px,0,0); }
+            100% { transform: translate3d(85px,0,0); }
+        }
+
+        /* Card Moderno */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Galeria Estilizada */
+        .gallery-img {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: grayscale(30%);
+        }
+        .gallery-img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* Player de Música Flutuante */
+        #music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: white;
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--primary-blue);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #0077b6; } }
+    </style>
+</head>
+<body class="bg-white text-slate-800">
+
+    <div id="cursor"></div>
+
+    <!-- Player de Música -->
+    <div id="music-player">
+        <button onclick="toggleMusic()" id="play-btn" class="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center">
+            <i class="fas fa-play"></i>
+        </button>
+        <span class="text-xs font-semibold pr-4">Natiruts</span>
+        <audio id="bg-music" loop>
+            <!-- Adicione o link de um reggae instrumental aqui -->
+            <source src="Natiruts - Quero Ser Feliz Também (Natiruts Acústico Ao Vivo no Rio de Janeiro) - NatirutsVEVO (youtube).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- 1. TELA INICIAL (HERO) -->
+    <section class="hero-bg h-screen flex flex-col items-center justify-center text-center text-white px-4 relative">
+        <div data-aos="fade-up" data-aos-duration="1500">
+            <p class="text-xl md:text-2xl font-light italic mb-4">“Algumas pessoas passam pela nossa vida...”</p>
+            <h1 class="text-6xl md:text-9xl font-serif font-bold mb-6 tracking-tight">Douglas</h1>
+            <p class="text-xl md:text-2xl font-light mb-10">...outras deixam marcas eternas.</p>
+            <a href="#sobre" class="bg-white text-blue-600 px-8 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-blue-50 transition-all shadow-lg">
+                Ver homenagem
+            </a>
+        </div>
+        
+        <!-- Ondas decorativas -->
+        <div class="absolute bottom-0 w-full">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" /></defs>
+                <g class="parallax-waves">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff" />
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 2. SOBRE ELE -->
+    <section id="sobre" class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-4xl font-serif font-bold text-blue-900 mb-4">Quem é ele?</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Professor de Português por profissão, mas um mestre da vida por essência. Uma alma leve, inteligente e um amigo de todas as horas.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+            <!-- Cards de Interesses -->
+            <div class="glass-card p-8 rounded-3xl text-center" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-umbrella-beach text-4xl text-blue-400 mb-4"></i>
+                <h3 class="font-bold">Praia</h3>
+            </div>
+            <div class="glass-card p-8 rounded-3xl text-center" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-plane-departure text-4xl text-blue-400 mb-4"></i>
+                <h3 class="font-bold">Viagens</h3>
+            </div>
+            <div class="glass-card p-8 rounded-3xl text-center" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-dumbbell text-4xl text-blue-400 mb-4"></i>
+                <h3 class="font-bold">Academia</h3>
+            </div>
+            <div class="glass-card p-8 rounded-3xl text-center" data-aos="zoom-in" data-aos-delay="400">
+                <i class="fas fa-compact-disc text-4xl text-blue-400 mb-4"></i>
+                <h3 class="font-bold">Reggae</h3>
+            </div>
+            <div class="glass-card p-8 rounded-3xl text-center" data-aos="zoom-in" data-aos-delay="500">
+                <i class="fas fa-pen-nib text-4xl text-blue-400 mb-4"></i>
+                <h3 class="font-bold">Tattoos</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. GALERIA DE FOTOS -->
+    <section class="py-20 bg-blue-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-center text-4xl font-serif font-bold text-blue-900 mb-12" data-aos="fade-up">Momentos & Vibe</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- FOTO 1 -->
+                <div class="overflow-hidden rounded-2xl shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <img src="foto1.png" alt= class="gallery-img w-full h-[500px] object-cover">
+                </div>
+                <!-- FOTO 2 -->
+                <div class="overflow-hidden rounded-2xl shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                    <img src="foto4.png" alt= class="gallery-img w-full h-[500px] object-cover">
+                </div>
+                <!-- FOTO 3 -->
+                <div class="overflow-hidden rounded-2xl shadow-2xl" data-aos="fade-up" data-aos-delay="300">
+                    <img src="foto3.png" alt= class="gallery-img w-full h-[500px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MENSAGEM ESPECIAL -->
+    <section class="py-32 px-6 text-center bg-white">
+        <div class="max-w-4xl mx-auto" data-aos="fade-in">
+            <i class="fas fa-quote-left text-blue-200 text-6xl mb-8"></i>
+            <h3 class="text-2xl md:text-4xl font-serif italic leading-relaxed text-blue-900 mb-8">
+                Obrigado por cada conselho, cada ajuda, cada ensinamento. Você foi muito mais que um professor, você foi um pai!. Você marcou minha vida de uma forma que jamais será esquecida.
+            </h3>
+            <p class="text-blue-500 font-bold tracking-widest uppercase">— Gratidão Eterna</p>
+        </div>
+    </section>
+
+    <!-- 5. ANIVERSÁRIO -->
+    <section class="py-20 bg-gradient-to-b from-blue-600 to-blue-800 text-white overflow-hidden relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="zoom-in">
+            <h2 class="text-5xl font-serif font-bold mb-8">Dia Especial: 09/06</h2>
+            <p class="text-xl mb-12">Faltam para o próximo aniversário:</p>
+            
+            <div id="countdown" class="flex justify-center gap-4 md:gap-10 text-center">
+                <div class="bg-white/20 backdrop-blur-md p-6 rounded-2xl min-w-[100px]">
+                    <span id="days" class="text-4xl font-bold block">00</span>
+                    <span class="text-xs uppercase">Dias</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md p-6 rounded-2xl min-w-[100px]">
+                    <span id="hours" class="text-4xl font-bold block">00</span>
+                    <span class="text-xs uppercase">Horas</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md p-6 rounded-2xl min-w-[100px]">
+                    <span id="minutes" class="text-4xl font-bold block">00</span>
+                    <span class="text-xs uppercase">Min</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md p-6 rounded-2xl min-w-[100px]">
+                    <span id="seconds" class="text-4xl font-bold block">00</span>
+                    <span class="text-xs uppercase">Seg</span>
+                </div>
+            </div>
+
+            <h2 class="mt-12 text-3xl font-light">Feliz aniversário, Douglas! 🎂</h2>
+        </div>
+        
+        <!-- Partículas de brilho simuladas -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" id="particles"></div>
+    </section>
+
+    <!-- 6. RODAPÉ -->
+    <footer class="py-10 text-center text-gray-400 text-sm border-t border-gray-100">
+        <p>Feito com gratidão e carinho para o melhor professor e amigo. ❤️</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // Inicializar Animações
+        AOS.init({ duration: 1000, once: true });
+
+        // Cursor Personalizado
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Controle de Música
+        const music = document.getElementById('bg-music');
+        const playBtn = document.getElementById('play-btn');
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                music.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        // Countdown 09/06
+        function updateCountdown() {
+            const now = new Date();
+            let year = now.getFullYear();
+            let birthday = new Date(`June 9, ${year} 00:00:00`);
+            
+            if (now > birthday) {
+                birthday = new Date(`June 9, ${year + 1} 00:00:00`);
+            }
+
+            const diff = birthday - now;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+
+            // Se for hoje, soltar confetes!
+            if (d === 0 && h === 0 && m === 0 && s === 0) {
+                fireConfetti();
+            }
+        }
+
+        function fireConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#0077b6', '#caf0f8', '#ffffff']
+            });
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Efeito de rolagem suave para links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
